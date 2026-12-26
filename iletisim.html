@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Net Saha</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    <header class="ust-cubuk">
+        <nav class="nav-kapsayici">
+            
+            <a href="anasayfa.html" class="logo">
+                <span class="logo-ikon">
+                    
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="12 7 16.5 10.2 14.8 15.5 9.2 15.5 7.5 10.2"></polygon>
+        <line x1="12" y1="2" x2="12" y2="7"></line>
+        <line x1="21.5" y1="9" x2="16.5" y2="10.2"></line>
+        <line x1="17.8" y1="20" x2="14.8" y2="15.5"></line>
+        <line x1="6.2" y1="20" x2="9.2" y2="15.5"></line>
+        <line x1="2.5" y1="9" x2="7.5" y2="10.2"></line>
+    </svg>
+                </span>
+                <span class="logo-metin">Net<strong>Saha</strong></span>
+            </a>
+            
+            <ul class="menu-listesi">
+                <li><a href="anasayfa.html" class="menu-link aktif">Anasayfa</a></li>
+                <li><a href="hakkimizda.html" class="menu-link">Hakkımızda</a></li>
+                <li><a href="anasayfa.html#sahalar" class="menu-link">Sahalarımız</a></li>
+                <li><a href="iletisim.html" class="menu-link buton-iletisim">Randevu Al</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <div class="form-kapsayici">
+        <h2>Randevu Oluştur</h2>
+        
+        <form id="iletisimFormu"> 
+
+            <div class="form-grup">
+                <label for="adSoyad">Ad Soyad:</label>
+                <input type="text" id="adSoyad" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="eposta">E-posta:</label>
+                <input type="email" id="eposta" required>
+            </div>
+            
+            <div class="form-grup">
+                <label for="telefon">Telefon Numarası:</label>
+                <input type="tel" id="telefon" placeholder="05XX XXX XX XX" pattern="[0-9]{10,11}" title="Lütfen başında 0 olacak şekilde 11 haneli telefon numaranızı giriniz." required>
+            </div>
+
+            
+            <div class="form-grup">
+                <label for="saha">Halı Saha Seçenekleri:</label>
+                <select id="saha" >
+                    <option value="saha1">Kapalı Saha</option>
+                    <option value="saha2">Açık Saha</option>
+                    <option value="saha3">VIP/Büyük Saha</option>
+                </select>
+            </div>
+
+            <div class="form-grup">
+                <label for="randevuTarihi">Randevu Tarihi:</label>
+                <input type="date" id="randevuTarihi" required>
+            </div>
+
+            <div class="form-grup">
+                <label for="randevuSaati">Randevu Saati:</label>
+                <input type="time" id="randevuSaati" required>
+            </div>
+
+            <div class="form-grup" >
+                <label for="mesaj">Mesajınız:</label>
+                <textarea id="mesaj" rows="4" required></textarea>
+            </div>
+
+            <button type="submit">Gönder</button>
+            <a href="veritabani.html" style="margin-left: 15px;">Kayıtlı mesajları gör</a>
+
+        </form>
+    </div>
+    
+
+    <footer class="sayfa-altbilgi" id="iletisim">
+        <p>&copy; 2027 NetSaha Halı Saha Rezervasyon Sistemi</p>
+        <p class="alt-not">İnternet Programcılığı Final Projesi</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+<script>
+    
+const form=document.getElementById("iletisimFormu");
+
+
+form.addEventListener("submit",function(event){
+    
+    event.preventDefault();
+
+    
+    const yeniMesaj={
+        adSoyad:document.getElementById("adSoyad").value,
+        eposta:document.getElementById("eposta").value,
+        telefon: document.getElementById("telefon").value,
+        saha:document.getElementById("saha").value,
+        randevuTarihi: document.getElementById("randevuTarihi").value,
+        randevuSaati: document.getElementById("randevuSaati").value,
+        mesaj:document.getElementById("mesaj").value,
+        tarih:new Date().toLocaleString("tr-TR")
+    };
+    
+const mesajListesi=JSON.parse(localStorage.getItem("gelenMesajlar"))||[];
+
+mesajListesi.push(yeniMesaj);
+localStorage.setItem("gelenMesajlar",JSON.stringify(mesajListesi));
+alert("Mesajnınız iletilmiştir");
+
+}
+)
+</script>
+
+</body>
+
+</html>

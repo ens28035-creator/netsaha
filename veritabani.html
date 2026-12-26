@@ -1,0 +1,80 @@
+<html>
+    <head>
+        <title>veritabanı</title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif; margin: 40px;}
+            table, th, td{
+                border: 1px solid #333;
+                border-collapse: collapse;
+                padding: 8px 12px;
+                text-align: left;
+            }
+            thead{background-color: bisque;}
+            .ust-menu{margin-bottom: 15px;}
+            
+        </style>
+    </head>
+
+    <body>
+        <h2>Gelen mesajlar</h2>
+
+<div class="ust-menu">
+    <a href="iletisim.html">iletisime dön</a>
+    <button onclick="temizle()">Tüm Kayıtları Sil</button>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>Ad Soyad</th>
+            <th>E-Posta</th>
+            <th>Telefon</th>
+            <th>Halı saha</th>
+            <th>Randevu tarihi</th>
+            <th>Randevu Saati</th>
+            <th>mesaj</th>
+            <th>gönderim tarihi</th>
+        </tr>
+    </thead>
+    <tbody id="tabloGovdesi"></tbody>
+   
+</table>
+<script>
+const tabloGovdesi=document.getElementById("tabloGovdesi");
+
+const mesajListesi=JSON.parse(localStorage.getItem("gelenMesajlar")) || [];
+
+if(mesajListesi.length===0){
+    tabloGovdesi.innerHTML=`
+    <tr>
+        <td colspan="6" style="text-align:center;">Henüz kayıtlı mesaj yok</td>
+        </tr>
+    `;
+    }else{
+        mesajListesi.forEach(function(kayit,sira){
+            tabloGovdesi.innerHTML+=`
+            <tr>
+            <td>${sira+1}</td>
+            <td>${kayit.adSoyad}</td>
+            <td>${kayit.eposta}</td>
+            <td>${kayit.telefon || "-"}</td>    
+            <td>${kayit.saha}</td>
+            <td>${kayit.randevuTarihi}</td>
+            <td>${kayit.randevuSaati}</td>
+            <td>${kayit.mesaj}</td>
+            <td>${kayit.tarih}</td>
+            </tr>
+            `;
+
+        });
+    }
+    function temizle(){
+        localStorage.removeItem("gelenMesajlar");
+        location.reload();
+    }
+
+</script>
+
+    </body>
+</html>
