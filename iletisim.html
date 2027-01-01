@@ -75,7 +75,9 @@
 
             <div class="form-grup">
                 <label for="randevuSaati">Randevu Saati:</label>
-                <input type="time" id="randevuSaati" required>
+                <select id="randevuSaati" required>
+                    <option value="" disabled selected>Tam Saat Seçiniz</option>
+                </select>
             </div>
 
             <div class="form-grup" >
@@ -102,35 +104,39 @@
 
 
 <script>
-    
-const form=document.getElementById("iletisimFormu");
+    // Tam saat dilimlerini (09:00 - 00:00) otomatik oluşturan döngü
+    const saatKutusu = document.getElementById("randevuSaati");
+    for (let i = 9; i < 24; i++) {
+        let baslangic = (i < 10 ? "0" + i : i) + ":00";
+        let bitis = ((i + 1) === 24 ? "00" : (i + 1)) + ":00";
+        let secenek = document.createElement("option");
+        secenek.value = baslangic + " - " + bitis;
+        secenek.text = baslangic + " - " + bitis;
+        saatKutusu.add(secenek);
+    }
 
-
-form.addEventListener("submit",function(event){
-    
-    event.preventDefault();
-
-    
-    const yeniMesaj={
-        adSoyad:document.getElementById("adSoyad").value,
-        eposta:document.getElementById("eposta").value,
-        telefon: document.getElementById("telefon").value,
-        saha:document.getElementById("saha").value,
-        randevuTarihi: document.getElementById("randevuTarihi").value,
-        randevuSaati: document.getElementById("randevuSaati").value,
-        mesaj:document.getElementById("mesaj").value,
-        tarih:new Date().toLocaleString("tr-TR")
-    };
-    
-const mesajListesi=JSON.parse(localStorage.getItem("gelenMesajlar"))||[];
-
-mesajListesi.push(yeniMesaj);
-localStorage.setItem("gelenMesajlar",JSON.stringify(mesajListesi));
-alert("Mesajnınız iletilmiştir");
-
-}
-)
+    // Formu LocalStorage'a kaydetme
+    const form = document.getElementById("iletisimFormu");
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const yeniMesaj = {
+            adSoyad: document.getElementById("adSoyad").value,
+            eposta: document.getElementById("eposta").value,
+            telefon: document.getElementById("telefon").value,
+            saha: document.getElementById("saha").options[document.getElementById("saha").selectedIndex].text,
+            randevuTarihi: document.getElementById("randevuTarihi").value,
+            randevuSaati: document.getElementById("randevuSaati").value,
+            mesaj: document.getElementById("mesaj").value,
+            tarih: new Date().toLocaleString("tr-TR")
+        };
+        const mesajListesi = JSON.parse(localStorage.getItem("gelenMesajlar")) || [];
+        mesajListesi.push(yeniMesaj);
+        localStorage.setItem("gelenMesajlar", JSON.stringify(mesajListesi));
+        alert("Randevu talebiniz başarıyla kaydedilmiştir!");
+        form.reset();
+    });
 </script>
+
 
 </body>
 
